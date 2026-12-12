@@ -24,6 +24,30 @@
           "value": "逐一确定每个排列的精确最小顶点数，可以量化图实现指定独立集计数顺序所需的规模。"
         }
       },
+      "review": {
+        "boundary_cases": "The first case is length one, with a single position and a reflexive comparison. Ties are permitted at every length. The empty set is independent and the size zero count lies outside the permutation. Graphs with too few vertices fail the required independent-set witness.",
+        "correspondence": {
+          "conclusion": "Determine the minimum from the input permutation. Certify the proposed order by a realizing graph of that order and a lower bound applying to every realizing graph.",
+          "correspondence": "In Lean the length is the successor of the natural parameter. Finite indices are shifted up by one after applying the permutation. The realizing predicate checks the exact independence number and compares all pairs of ordered positions.",
+          "definitions": "Equation One and the graph paragraph on page two give a nondecreasing ordering of the exact positive-size independent-set counts of a finite simple graph, with the given permutation in one-line notation.",
+          "hypotheses": "The length is any positive integer, the input is any permutation of the indices from one through that length, and the qualifying graph has independence number equal to the length.",
+          "reviewer": "site-review-oaTnSlHR_0hpuGcpFZnyAnWvvS5vv0p7vPNCzZuXi4o",
+          "scope": "The Lean proposition expresses the two certification obligations for an existentially quantified candidate function. The frozen English and Chinese statements ask the solution to give an explicit determination of that function. An abstract selection of a minimum would leave the determination requested by the manuscript unaddressed.",
+          "source_statement": "Problem Four dot One on page fifteen of the second author manuscript asks for the exact minimum vertex order of a graph that realizes each specified independent set permutation."
+        },
+        "dependencies": "The mathematical definitions use Mathlib natural numbers, finite ordinals, simple graphs, finite sets and subtype cardinality. Equation One and the definition preceding Problem One dot Two fix the meaning of realization and the minimum. Theorem One dot Three provides feasibility and a worst-case bound.",
+        "domains": "The input permutations range over all positive lengths. All finite simple graphs are covered by relabeling their vertex sets with finite ordinals of the same size. The independent-set counts and graph orders are natural numbers.",
+        "evidence": {
+          "audit_sha256": "a3bc8bdefe247e77919659deec24949d55719db398fe9ebe13eb679193f8d269",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a04fa3e417ccf801b6d842cd5eb7f1926d61e79e620848206b24e131e75d29d4"
+        },
+        "nonvacuity": "Part One of Theorem One dot Three gives a finite graph for each positive length whose positive-size counts all coincide. This supplies a feasible graph for every permutation. The target also requires attainment at the candidate order.",
+        "preparer": "site-publication-4aa96aa4d949a4556c97327d558f8a31f2fc157c",
+        "reviewer": "site-review-oaTnSlHR_0hpuGcpFZnyAnWvvS5vv0p7vPNCzZuXi4o",
+        "source_sha256": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1",
+        "target_digest": "da3af96908c72cc1d7af1605460862dedab164bda819b52fdb06208c2a91b0d6"
+      },
       "source": {
         "authors": [
           "Taylor Ball",
@@ -37,7 +61,7 @@
         "revision": "4aa96aa4d949a4556c97327d558f8a31f2fc157c",
         "sha256": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da3af96908c72cc1d7af1605460862dedab164bda819b52fdb06208c2a91b0d6"
     }
   }
