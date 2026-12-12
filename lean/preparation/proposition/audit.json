@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean predecessor zero gives the paper length one and its sole permutation. The empty index list is outside the domain in both readings.",
+      "clause": "positive-length-and-permutation",
+      "conclusion": "The witness function is indexed by both the predecessor and the permutation. Its obligations apply separately to each input and may yield different orders for different permutations.",
+      "definitions": "Adding one to a finite index converts a zero-based position or value into its one-based counterpart. Transport along this bijection preserves all permutations and reads them in one-line notation.",
+      "dependencies": "The indexing correspondence needs the standard finite ordinal, successor on natural numbers, and the transport of a bijection under relabeling.",
+      "hypotheses": "The paper requires positive integral length and a permutation of those positive indices. The successor of a natural number and the equivalence with itself encode precisely these two conditions.",
+      "nonvacuity": "At every positive length the identity permutation exists, and the quantifier also includes every other permutation of that length. Theorem One dot Three gives a graph realizing every input.",
+      "quantifiers": "The universal quantifiers cover every natural predecessor and every permutation of the corresponding finite index type. Every positive paper length has exactly one predecessor.",
+      "scope_and_credit": "The initial quantifiers use the convention of Section One, page two, and the individually quantified question of Ball, Galvin, Hyry, and Weingartner on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set satisfies the predicate. The clauses where both variables are the same are automatic because simple graph adjacency is irreflexive.",
+      "clause": "finite-simple-graphs-and-independence",
+      "conclusion": "The resulting independent-subset predicate is the one used both for counting by cardinality and for verifying the maximum independent-set size.",
+      "definitions": "The graph type is simple on the finite vertex set of size given by its finite ordinal. A finite set of vertices satisfies the displayed predicate exactly when none of its members are adjacent to each other.",
+      "dependencies": "The definition uses the symmetric irreflexive adjacency of SimpleGraph and membership in Finset. It has no restriction on labels beyond choosing a representative vertex set.",
+      "hypotheses": "An arbitrary finite simple graph can be relabeled by its finite ordinal of the same order. Adjacency and independent subsets are preserved under that relabeling.",
+      "nonvacuity": "Graphs exist on each finite ordinal, and every singleton in a nonempty simple graph is independent. The realizing predicate additionally supplies a set of the required positive size.",
+      "quantifiers": "The two nested vertex quantifiers examine every pair of members of the chosen vertex subset. The graph type is available at every natural vertex order.",
+      "scope_and_credit": "This is the finite simple graph and independent-set convention in the paragraph following Equation One on page two of the four authors’ manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At paper length one the witness is an independent singleton and the bound excludes independent pairs. The empty graph cannot provide a set of positive size.",
+      "clause": "exact-independence-number",
+      "conclusion": "The conjunction enforces equality of the independence number to the input length. Each inequality direction is justified by its own conjunct.",
+      "definitions": "For a finite graph, a size is the independence number exactly when an independent set of that size exists and every independent set has size at most that size.",
+      "dependencies": "The correspondence uses the finite-set cardinality and the shared definition of independence. No structural assumption such as being a tree or bipartite enters the statement.",
+      "hypotheses": "Both conditions belong to the realizing predicate. They hold for the same graph that is used in the ordered count comparisons.",
+      "nonvacuity": "Requiring an attained size prevents the universal upper bound alone from admitting smaller independence numbers. Theorem One dot Three supplies graphs having the required exact value.",
+      "quantifiers": "For each graph the first conjunct supplies one independent subset of the specified size. The second conjunct bounds the sizes of all independent subsets in the same graph.",
+      "scope_and_credit": "The exact value of the independence number is part of the authors’ definition of a graph realizing a permutation of a given positive length, on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one empty independent set, and its count is omitted by the positive index shift. Counts above the vertex order are zero and are outside the realized comparison range.",
+      "clause": "fixed-cardinality-count",
+      "conclusion": "The resulting natural number is the independent-set count used in Equation One and in the frozen manuscript’s displayed inequality.",
+      "definitions": "The counted subtype has one element for each finite vertex set of exactly the requested cardinality that satisfies independence. Natural cardinality counts those sets once each.",
+      "dependencies": "The encoding relies on cardinality of a subtype of finite vertex sets and the independence predicate immediately above the count definition.",
+      "hypotheses": "The vertex set is finite and the counted objects are its subsets. Equality of cardinality selects exactly the requested size.",
+      "nonvacuity": "In a realizing graph, subsets of the attained maximum independent set give independent sets of each positive size in the specified range.",
+      "quantifiers": "The count is defined for every natural size and each graph. The realizing predicate uses only the positive sizes picked out by the permutation.",
+      "scope_and_credit": "The authors specify exact set size and omit the constant empty-set count in the graph-definition paragraph on page two of the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one position the only comparison is reflexive. Equal counts at any two positions satisfy the weak inequality in either order.",
+      "clause": "weak-order-along-the-permutation",
+      "conclusion": "The all-pairs encoding and the printed chain say that counts listed in one-line permutation order are weakly increasing. They have the same direction and allow exactly the same ties.",
+      "definitions": "The applied permutation sends a position to a size label. Adding one to that value selects the paper’s index, and the natural numbers compared are the corresponding independent-set counts.",
+      "dependencies": "The two equivalent presentations use reflexivity and transitivity of natural-number order, the finite linear order on positions, and the positive size shift.",
+      "hypotheses": "The order premise is on the input positions. There is no requirement that the size labels themselves be increasing or that the counts be distinct.",
+      "nonvacuity": "For lengths above one the adjacent comparisons constrain the graph. The graph from Part One of Theorem One dot Three has all those counts equal and realizes every weak ordering of this form.",
+      "quantifiers": "The predicate compares every pair of ordered positions in the domain, including neighboring positions. Transitivity gives the all-pairs comparison from the adjacent chain.",
+      "scope_and_credit": "This is Equation One of the four authors’ manuscript applied to the independent-set sequence. The singleton-block rule in their separate strict-order question uses strict comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A candidate order smaller than the positive independence number cannot satisfy this conjunct, because a vertex set of that size could not exist.",
+      "clause": "attainment-of-the-proposed-order",
+      "conclusion": "The graph conjunct certifies that the proposed order is feasible. The explicit value or evaluation rule must be supplied by the mathematical solution to the question in the manuscript.",
+      "definitions": "The finite ordinal in the graph type has exactly the order returned by the candidate function. The shared realizing predicate checks both independence number and the ordered counts.",
+      "dependencies": "This clause depends on the definition of realizes and the fact that the vertex order of a graph on a finite ordinal is the size of that ordinal.",
+      "hypotheses": "Only the positive length and the chosen permutation are needed to ask for the witness. The witness must satisfy both independent-set conditions and the weak sorting condition.",
+      "nonvacuity": "The paper’s uniform construction supplies at least one feasible order for each input, while this conjunct requires feasibility at the particular order asserted by the candidate.",
+      "quantifiers": "After a single function is supplied, every positive-length permutation requires its own graph witness. The witness is allowed to vary with the input.",
+      "scope_and_credit": "Problem Four dot One asks Ball, Galvin, Hyry, and Weingartner’s individual determination question. This conjunct certifies the witnessing graph of an exact answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is included in the universal test and admits no realization of positive length. The inequality is an equality for the witness from the attainment clause.",
+      "clause": "lower-bound-for-every-realization",
+      "conclusion": "The candidate order is at most the order of every realization. With attainment at the candidate order, this is precisely the minimum over the realizing graphs.",
+      "definitions": "A graph realizes the input when the independence number is exact and every ordered pair of sizes satisfies the count comparison. Its vertex order is the size of the finite ordinal.",
+      "dependencies": "The interpretation uses relabeling invariance of independent sets and the natural order on vertex counts, together with the attainment conjunct.",
+      "hypotheses": "Only graphs that satisfy the same realizing predicate as in the attainment clause are compared. An arbitrary finite simple graph is included after relabeling.",
+      "nonvacuity": "The witness in the other conjunct gives a graph that activates this implication. The conclusion tests a minimum over a nonempty feasible set.",
+      "quantifiers": "The lower bound ranges over every natural order and every simple graph on that many vertices, for each separately quantified positive-length input permutation.",
+      "scope_and_credit": "The lower bound is for the individual minimum on page fifteen. Maximizing these minimum orders over the permutations of one length is the earlier question credited on page two to Alavi, Malde, Schwenk, and Erdős.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a04fa3e417ccf801b6d842cd5eb7f1926d61e79e620848206b24e131e75d29d4",
+  "repository": "lean4human/L4H-20261212-024643-E31A-MinimumGraphOrderForAnIndependentSetPermutation",
+  "reviewer_operation": "site-review-oaTnSlHR_0hpuGcpFZnyAnWvvS5vv0p7vPNCzZuXi4o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover every positive length, every input permutation, finite simple graphs, independence, exact independence number, exact size counts, the weak ordering, attainment and universal minimality. The authors pose this individual minimization separately on page fifteen. Page two defines both the minimum for a fixed permutation and the maximum of those minima over all permutations of a fixed length. The uniform bound and the exact values obtained for some permutations in Theorem One dot Three provide prior results. The original question asks for a determination on every input. The target certifies the value carried by a candidate function. The frozen bilingual problem also requires the solution to explain how that value is obtained from the input permutation.",
+  "source_digest": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1",
+  "target_id": "proposition"
+}

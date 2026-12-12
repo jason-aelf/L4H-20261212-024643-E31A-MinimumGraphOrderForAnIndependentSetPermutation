@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $m\\ge 1$ and every permutation $\\pi$ of $[m]$",
+      "id": "positive-length-and-permutation",
+      "lean_fragment": "∃ g : (m : ℕ) → Equiv.Perm (Fin (m + 1)) → ℕ,\n    ∀ (m : ℕ) (π : Equiv.Perm (Fin (m + 1))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite and simple. An independent set is a set of pairwise nonadjacent vertices.",
+      "id": "finite-simple-graphs-and-independence",
+      "lean_fragment": "let independent {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=\n    ∀ u ∈ S, ∀ v ∈ S, ¬ G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independence number $\\alpha(G)$ is the largest size of such a set",
+      "id": "exact-independence-number",
+      "lean_fragment": "(∃ S : Finset (Fin n), S.card = m + 1 ∧ independent G S) ∧\n    (∀ S : Finset (Fin n), independent G S → S.card ≤ m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$i_k(G)$ is the number of independent sets with exactly $k$ vertices.",
+      "id": "fixed-cardinality-count",
+      "lean_fragment": "let count {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=\n    Nat.card { S : Finset (Fin n) // S.card = k ∧ independent G S }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose independent set counts satisfy\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le \\cdots \\le i_{\\pi(m)}(G).\n$$",
+      "id": "weak-order-along-the-permutation",
+      "lean_fragment": "(∀ i j : Fin (m + 1),\n      i ≤ j → count G ((π i).val + 1) ≤ count G ((π j).val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an explicit determination of $g$ from the input permutation. Prove that a graph on exactly $g(\\pi)$ vertices realizes the permutation",
+      "id": "attainment-of-the-proposed-order",
+      "lean_fragment": "(∃ G : SimpleGraph (Fin (g m π)), realizes π G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every graph realizing $\\pi$ has at least $g(\\pi)$ vertices.",
+      "id": "lower-bound-for-every-realization",
+      "lean_fragment": "(∀ (n : ℕ) (G : SimpleGraph (Fin n)), realizes π G → g m π ≤ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4aa96aa4d949a4556c97327d558f8a31f2fc157c",
+  "reading": {
+    "en": {
+      "contribution": "The target describes how to certify an exact answer for each input permutation. The proposed order must be attained by a finite simple graph realizing the weak ordering and must bound from below the order of every such graph. The problem asks for an explicit determination of the order from the permutation.",
+      "credit": "Taylor Ball, David Galvin, Catherine Hyry, and Kyle Weingartner pose the individual minimization question in Section Four, Problem Four dot One. They give the sharp worst case in Theorem One dot Three, answering the earlier problem of Yousef Alavi, Paresh J. Malde, Allen J. Schwenk, and Paul Erdős.",
+      "motivation": "A single graph can realize several permutations because equal independent set counts may be listed in either order. Determining the minimum for each individual permutation measures the vertex cost of that specific ordering, beyond the sharp worst case already computed in the paper.",
+      "statement": "For every integer $m\\ge 1$ and every permutation $\\pi$ of $[m]$, determine the exact minimum number of vertices $g(\\pi)$ of a graph $G$ with $\\alpha(G)=m$ whose independent set counts satisfy\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le \\cdots \\le i_{\\pi(m)}(G).\n$$\nGive an explicit determination of $g$ from the input permutation. Prove that a graph on exactly $g(\\pi)$ vertices realizes the permutation and that every graph realizing $\\pi$ has at least $g(\\pi)$ vertices.",
+      "title": "Minimum number of vertices realizing a given independent set permutation"
+    },
+    "zh": {
+      "contribution": "形式化目标给出验证精确答案的两个条件。对于每个输入排列，候选顶点数须由一张满足弱排序的有限简单图达到，并且须为所有实现图的顶点数下界。原题还要求明确说明如何由输入排列得到候选值。",
+      "credit": "泰勒·鲍尔、戴维·加尔文、凯瑟琳·海里和凯尔·温加特纳在第四节第一个问题中提出逐个排列求最小值的问题。他们在第一节第三个定理中解决了尤塞夫·阿拉维、帕雷什·马尔德、艾伦·施文克和保罗·埃尔德什早先提出的最坏情形问题。",
+      "motivation": "独立集计数相等时可以交换对应的下标，同一张图因此可以实现多个排列。原论文已经确定所有排列中最坏情形的最小顶点数。逐个求值能说明实现某个指定顺序究竟需要多少顶点。",
+      "statement": "对每个整数 $m\\ge 1$ 和 $[m]$ 的每个排列 $\\pi$，确定独立数为 $\\alpha(G)=m$ 且独立集计数满足\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le \\cdots \\le i_{\\pi(m)}(G)\n$$\n的图 $G$ 的精确最小顶点数 $g(\\pi)$。给出如何由输入排列明确求得 $g(\\pi)$，并证明存在恰有 $g(\\pi)$ 个顶点的图实现该排列，且每个实现该排列的图都至少有 $g(\\pi)$ 个顶点。",
+      "title": "实现给定独立集排列的最小顶点数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024643-E31A-MinimumGraphOrderForAnIndependentSetPermutation",
+  "review_scope": {
+    "boundary_cases": "The first case is length one, with a single position and a reflexive comparison. Ties are permitted at every length. The empty set is independent and the size zero count lies outside the permutation. Graphs with too few vertices fail the required independent-set witness.",
+    "correspondence": {
+      "conclusion": "Determine the minimum from the input permutation. Certify the proposed order by a realizing graph of that order and a lower bound applying to every realizing graph.",
+      "correspondence": "In Lean the length is the successor of the natural parameter. Finite indices are shifted up by one after applying the permutation. The realizing predicate checks the exact independence number and compares all pairs of ordered positions.",
+      "definitions": "Equation One and the graph paragraph on page two give a nondecreasing ordering of the exact positive-size independent-set counts of a finite simple graph, with the given permutation in one-line notation.",
+      "hypotheses": "The length is any positive integer, the input is any permutation of the indices from one through that length, and the qualifying graph has independence number equal to the length.",
+      "reviewer": "site-review-oaTnSlHR_0hpuGcpFZnyAnWvvS5vv0p7vPNCzZuXi4o",
+      "scope": "The Lean proposition expresses the two certification obligations for an existentially quantified candidate function. The frozen English and Chinese statements ask the solution to give an explicit determination of that function. An abstract selection of a minimum would leave the determination requested by the manuscript unaddressed.",
+      "source_statement": "Problem Four dot One on page fifteen of the second author manuscript asks for the exact minimum vertex order of a graph that realizes each specified independent set permutation."
+    },
+    "dependencies": "The mathematical definitions use Mathlib natural numbers, finite ordinals, simple graphs, finite sets and subtype cardinality. Equation One and the definition preceding Problem One dot Two fix the meaning of realization and the minimum. Theorem One dot Three provides feasibility and a worst-case bound.",
+    "domains": "The input permutations range over all positive lengths. All finite simple graphs are covered by relabeling their vertex sets with finite ordinals of the same size. The independent-set counts and graph orders are natural numbers.",
+    "nonvacuity": "Part One of Theorem One dot Three gives a finite graph for each positive length whose positive-size counts all coincide. This supplies a feasible graph for every permutation. The target also requires attainment at the candidate order.",
+    "preparer": "site-publication-4aa96aa4d949a4556c97327d558f8a31f2fc157c",
+    "reviewer": "site-review-oaTnSlHR_0hpuGcpFZnyAnWvvS5vv0p7vPNCzZuXi4o",
+    "source_sha256": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1",
+    "target_digest": "da3af96908c72cc1d7af1605460862dedab164bda819b52fdb06208c2a91b0d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taylor Ball",
+      "David Galvin",
+      "Catherine Hyry",
+      "Kyle Weingartner"
+    ],
+    "locator": "Section Four, Problem Four dot One, on page fifteen of the second author manuscript version.",
+    "path": "README.md",
+    "prior_credit": "Ball, Galvin, Hyry, and Weingartner posed the question and proved the sharp uniform upper bound in the same paper. They attribute the earlier question of finding the worst-case minimum to Alavi, Malde, Schwenk, and Erdős.",
+    "revision": "4aa96aa4d949a4556c97327d558f8a31f2fc157c",
+    "sha256": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1"
+  },
+  "source_digest": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1",
+  "sources": {
+    "README.md": {
+      "sha256": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let independent {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=\n    ∀ u ∈ S, ∀ v ∈ S, ¬ G.Adj u v\n  let count {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=\n    Nat.card { S : Finset (Fin n) // S.card = k ∧ independent G S }\n  let realizes {n m : ℕ} (π : Equiv.Perm (Fin (m + 1)))\n      (G : SimpleGraph (Fin n)) : Prop :=\n    (∃ S : Finset (Fin n), S.card = m + 1 ∧ independent G S) ∧\n    (∀ S : Finset (Fin n), independent G S → S.card ≤ m + 1) ∧\n    (∀ i j : Fin (m + 1),\n      i ≤ j → count G ((π i).val + 1) ≤ count G ((π j).val + 1))\n  ∃ g : (m : ℕ) → Equiv.Perm (Fin (m + 1)) → ℕ,\n    ∀ (m : ℕ) (π : Equiv.Perm (Fin (m + 1))),\n      (∃ G : SimpleGraph (Fin (g m π)), realizes π G) ∧\n      (∀ (n : ℕ) (G : SimpleGraph (Fin n)), realizes π G → g m π ≤ n)\n",
+    "state": "preparing",
+    "target_digest": "da3af96908c72cc1d7af1605460862dedab164bda819b52fdb06208c2a91b0d6"
+  },
+  "target_id": "proposition"
+}
