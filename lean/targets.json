@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024643-E31A-MinimumGraphOrderForAnIndependentSetPermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $m\\ge 1$ and every permutation $\\pi$ of $[m]$, determine the exact minimum number of vertices $g(\\pi)$ of a graph $G$ with $\\alpha(G)=m$ whose independent set counts satisfy\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le \\cdots \\le i_{\\pi(m)}(G).\n$$\nGive an explicit determination of $g$ from the input permutation. Prove that a graph on exactly $g(\\pi)$ vertices realizes the permutation and that every graph realizing $\\pi$ has at least $g(\\pi)$ vertices.",
+          "title": "Minimum number of vertices realizing a given independent set permutation",
+          "value": "The exact minimum for each permutation quantifies how many vertices a graph needs to realize a prescribed order of its independent set counts."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 1$ 和 $[m]$ 的每个排列 $\\pi$，确定独立数为 $\\alpha(G)=m$ 且独立集计数满足\n$$\ni_{\\pi(1)}(G)\\le i_{\\pi(2)}(G)\\le \\cdots \\le i_{\\pi(m)}(G)\n$$\n的图 $G$ 的精确最小顶点数 $g(\\pi)$。给出如何由输入排列明确求得 $g(\\pi)$，并证明存在恰有 $g(\\pi)$ 个顶点的图实现该排列，且每个实现该排列的图都至少有 $g(\\pi)$ 个顶点。",
+          "title": "实现给定独立集排列的最小顶点数",
+          "value": "逐一确定每个排列的精确最小顶点数，可以量化图实现指定独立集计数顺序所需的规模。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taylor Ball",
+          "David Galvin",
+          "Catherine Hyry",
+          "Kyle Weingartner"
+        ],
+        "locator": "Section Four, Problem Four dot One, on page fifteen of the second author manuscript version.",
+        "path": "README.md",
+        "prior_credit": "Ball, Galvin, Hyry, and Weingartner posed the question and proved the sharp uniform upper bound in the same paper. They attribute the earlier question of finding the worst-case minimum to Alavi, Malde, Schwenk, and Erdős.",
+        "revision": "4aa96aa4d949a4556c97327d558f8a31f2fc157c",
+        "sha256": "713cc277364e36b2d6da7aa963f532952457de966a7ecee1afb6b657b52a24a1"
+      },
+      "state": "preparing",
+      "target_digest": "da3af96908c72cc1d7af1605460862dedab164bda819b52fdb06208c2a91b0d6"
+    }
+  }
 }
